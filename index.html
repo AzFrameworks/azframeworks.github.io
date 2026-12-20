@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Secure Tenant Kit · Defending at Machine Speed With Microsoft Security</title>
+<meta name="description" content="A private project that helps organizations increase their security: MITRE ATT&amp;CK coverage, automatic attack disruption, custom detections and Microsoft Perception, with documents and PowerShell scripts from the SecureTenantKit repository.">
+<style>
+:root{
+  --blue:#0F5FD7;--purple:#5B2FC9;--teal:#0B8A80;--navy:#14213D;--red:#C4314B;--amber:#B86E00;--green:#107C41;
+  --bg:#FFFFFF;--bg2:#F4F7FC;--card:#FFFFFF;--ink:#14213D;--sub:#5A6478;--line:#DDE3EE;
+  --tint-blue:#EAF1FD;--tint-purple:#F0EBFC;--tint-teal:#E6F5F3;--tint-red:#FCEBEE;--tint-amber:#FDF3E3;--tint-green:#E7F4EC;--tint-grey:#EEF0F4;
+  --shadow:0 2px 10px rgba(20,33,61,.08);--code:#F6F8FB;
+  --font:"Segoe UI","Segoe UI Variable",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0E1525;--bg2:#141D31;--card:#1A2440;--ink:#E8ECF5;--sub:#A7B0C4;--line:#2B3757;--navy:#E8ECF5;
+  --tint-blue:#1A2E55;--tint-purple:#2A2150;--tint-teal:#123A39;--tint-red:#4A1E2A;--tint-amber:#4A3415;--tint-green:#173D2A;--tint-grey:#252E45;
+  --shadow:0 2px 10px rgba(0,0,0,.35);--code:#111A2E;--blue:#5B9BFF;--purple:#A68BFF;--teal:#3CC7B8;--red:#FF7A8E;--amber:#F2B451;--green:#5BD08C}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-block-start:70px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:var(--blue)}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:12px;inset-block-start:8px;background:var(--card);padding:8px 12px;z-index:20}
+.banner{background:var(--tint-amber);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px;border-block-end:1px solid var(--line)}
+header.top{position:sticky;inset-block-start:0;z-index:10;background:var(--bg);border-block-end:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px 20px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--blue)}
+nav.main{overflow-x:auto;flex:1}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav.main a{display:block;padding:6px 12px;border-radius:999px;color:var(--sub);text-decoration:none;font-size:15px;white-space:nowrap}
+nav.main a:hover,nav.main a.on{background:var(--tint-blue);color:var(--blue)}
+main{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding-block:64px 24px;border-block-end:1px solid var(--line)}
+section:last-of-type{border:0}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:0 0 16px;color:var(--navy)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.2;margin:0 0 8px;color:var(--navy)}
+h3{font-size:22px;margin:0 0 8px;color:var(--navy)}
+h4{font-size:18px;margin:0 0 6px;color:var(--navy)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.lead{font-size:20px;color:var(--sub);max-width:820px}
+.muted{color:var(--sub);font-weight:400}
+.hero{padding-block:56px 40px}
+.hero .lead{font-size:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--blue);color:var(--blue);background:var(--card);font:inherit;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--blue);color:#FFFFFF}
+.btn:focus-visible,.tile:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-block-start:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.take{border-block-start:5px solid var(--blue)}
+.take:nth-child(2){border-block-start-color:var(--purple)}
+.take:nth-child(3){border-block-start-color:var(--teal)}
+.take .n{font-size:15px;font-weight:700;color:var(--sub)}
+.quote{margin:32px 0 0;padding:20px 24px;border-inline-start:5px solid var(--purple);background:var(--tint-purple);border-radius:0 12px 12px 0;font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-block-start:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:40px;line-height:1.1;color:var(--blue)}
+.stat:nth-child(3n+2) b{color:var(--purple)}
+.stat:nth-child(3n) b{color:var(--teal)}
+.stat p{margin:8px 0 6px}
+.src{font-size:13px;color:var(--sub)}
+.cite{font-size:13px;text-decoration:none;margin-inline-start:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tile{text-align:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-block-start:5px solid var(--line);box-shadow:var(--shadow);transition:transform .15s,opacity .2s}
+.tile:hover{transform:translateY(-2px)}
+.tile.r-green{border-block-start-color:var(--green)}
+.tile.r-amber{border-block-start-color:var(--amber)}
+.tile.r-grey{border-block-start-color:var(--sub)}
+.tile[aria-pressed="true"]{outline:3px solid var(--blue)}
+.tile.dim{opacity:.28}
+.tnum{font-size:13px;color:var(--sub)}
+.tname{font-weight:700;font-size:16px;line-height:1.25}
+.tid{font-size:13px;color:var(--sub)}
+.tbadges{display:flex;gap:4px;margin-block-start:6px}
+.tb{display:inline-grid;place-items:center;inline-size:24px;block-size:24px;border-radius:50%;font-size:12px;font-weight:700;color:#FFFFFF}
+.tb.prevent{background:var(--blue)}.tb.detect{background:var(--purple)}.tb.disrupt{background:var(--teal)}.tb.remediate{background:var(--amber)}
+.tdpanel{margin-block-start:18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px;min-block-size:120px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.kv .k{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sub)}
+.kv p,.kv ul{margin:4px 0 0}
+.kv ul{padding-inline-start:18px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.r-green{background:var(--tint-green);color:var(--green)}.pill.r-amber{background:var(--tint-amber);color:var(--amber)}.pill.r-grey{background:var(--tint-grey);color:var(--sub)}
+.pill.nrt{background:var(--tint-teal);color:var(--teal)}.pill.hourly{background:var(--tint-purple);color:var(--purple)}.pill.start{background:var(--tint-blue);color:var(--blue);margin-inline-start:8px}
+.note{font-size:15px;color:var(--sub)}
+.replay{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.rhead{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;font-weight:700;font-size:15px;margin-block-start:24px}
+.rhead div:nth-child(2){color:var(--red)}.rhead div:nth-child(3){color:var(--teal)}
+.step{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;align-items:stretch}
+.sname{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700}
+.sname small{display:block;font-weight:400;color:var(--sub);font-size:14px;margin-block-start:2px}
+.snum{display:inline-grid;place-items:center;inline-size:26px;block-size:26px;border-radius:50%;background:var(--navy);color:var(--bg);font-size:13px;margin-inline-end:8px}
+.lane{border-radius:12px;padding:12px 14px;font-size:15px;display:flex;align-items:center;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.la{background:var(--tint-red);border:1px solid var(--red)}
+.lb{background:var(--tint-teal);border:1px solid var(--teal)}
+.step:not([data-s="0"]) .lb{border-style:dashed}
+.step.shown .lane{opacity:1;transform:none}
+.static .lane{opacity:1;transform:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-block-start:24px}
+.panel{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.panel h3{margin:0;padding:14px 20px;color:#FFFFFF;font-size:19px}
+.panel.p-yes h3{background:linear-gradient(90deg,#0B8A80,#14A89B)}
+.panel.p-no h3{background:linear-gradient(90deg,#5B2FC9,#7A55E0)}
+.panel ul{margin:0;padding:14px 20px 18px;list-style:none}
+.panel li{padding:10px 0;border-block-end:1px solid var(--line)}
+.panel li:last-child{border:0}
+.panel li b{display:block}
+.panel li span{color:var(--sub);font-size:15px}
+.progress{display:flex;align-items:center;gap:14px;margin:18px 0}
+.bar{flex:1;block-size:12px;background:var(--tint-grey);border-radius:999px;overflow:hidden}
+.bar i{display:block;block-size:100%;inline-size:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:inline-size .3s}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.cgroup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.cgroup ul{list-style:none;margin:0;padding:0}
+.cgroup li{padding:6px 0}
+.cgroup label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.cgroup input[type=checkbox]{flex:0 0 20px;inline-size:20px;block-size:20px;min-inline-size:20px;min-block-size:20px;margin:3px 0 0;padding:0;accent-color:var(--teal);cursor:pointer}
+.cgroup label span{flex:1 1 auto;min-inline-size:0}
+.cgroup input:checked + span{color:var(--sub);text-decoration:line-through}
+.rules{display:grid;gap:12px;margin-block-start:20px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.rule summary{display:flex;gap:12px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.rule summary::-webkit-details-marker{display:none}
+.rnum{display:inline-grid;place-items:center;inline-size:30px;block-size:30px;border-radius:50%;background:var(--tint-blue);color:var(--blue);font-weight:700;flex:none}
+.rtitle{flex:1;font-weight:700}
+.rule[open] summary{border-block-end:1px solid var(--line)}
+.rbody{padding:4px 18px 18px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.meta dt{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--sub)}
+.meta dd{margin:2px 0 0}
+.code{position:relative}
+.code pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:14px;line-height:1.5;margin:0}
+.copy{position:absolute;inset-block-start:8px;inset-inline-end:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-block-start:24px}
+@media (max-width:760px){.teams{grid-template-columns:1fr}.step,.rhead{grid-template-columns:1fr}.rhead{display:none}.lane{opacity:1;transform:none}}
+.team-card{border-radius:14px;padding:20px;border:1px solid var(--line)}
+.team-card.t-red{background:var(--tint-red)}.team-card.t-blue{background:var(--tint-blue)}.team-card.t-green{background:var(--tint-green)}
+.team-card h3{font-size:20px}
+.loop{text-align:center;font-weight:700;color:var(--sub);margin:16px 0 0}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-block-start:14px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);border-inline-start:5px solid var(--line)}
+.agent.t-red{border-inline-start-color:var(--red)}.agent.t-blue{border-inline-start-color:var(--blue)}.agent.t-green{border-inline-start-color:var(--green)}
+.agent .team{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.agent p{margin:4px 0 0;font-size:15px;color:var(--sub)}
+.agent[hidden]{display:none}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-block-start:18px;counter-reset:f}
+@media (max-width:760px){.flow{grid-template-columns:1fr}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;box-shadow:var(--shadow)}
+.flow div::before{counter-increment:f;content:counter(f);display:inline-grid;place-items:center;inline-size:28px;block-size:28px;border-radius:50%;background:var(--teal);color:#FFFFFF;font-weight:700;margin-block-end:6px}
+.flow b{display:block}
+.flow span{font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;inline-size:100%;margin-block-start:16px;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-block-end:1px solid var(--line);vertical-align:top}
+th{background:var(--tint-blue);color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-block-start:24px}
+.doc{display:flex;flex-direction:column;gap:8px}
+.doc .kind{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--purple)}
+.doc p{margin:0;color:var(--sub);flex:1}
+.doc code{font-family:var(--mono);font-size:14px;background:var(--code);padding:1px 5px;border-radius:4px}
+.lpath{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.lp{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.lstep{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.s-understand .lstep{color:var(--blue)}.s-configure .lstep{color:var(--purple)}.s-operate .lstep{color:var(--teal)}.s-defend .lstep{color:var(--amber)}
+.refs{font-size:15px;padding-inline-start:24px}
+.refs li{margin-block-end:4px}
+footer{background:var(--bg2);border-block-start:1px solid var(--line);margin-block-start:40px}
+footer .in{max-width:1180px;margin:0 auto;padding:28px 20px;font-size:14px;color:var(--sub)}
+.wsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-block-start:14px}
+.ws{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);border-block-start:5px solid var(--line)}
+.ws[hidden]{display:none}
+.ws p{margin:6px 0 0;font-size:15px;color:var(--sub)}
+.ws p b{color:var(--ink)}
+.wtag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.w-product{border-block-start-color:var(--purple)}.w-product .wtag{color:var(--purple)}
+.w-config{border-block-start-color:var(--blue)}.w-config .wtag{color:var(--blue)}
+.w-ops{border-block-start-color:var(--teal)}.w-ops .wtag{color:var(--teal)}
+.w-inherent{border-block-start-color:var(--sub)}.w-inherent .wtag{color:var(--sub)}
+.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-block-start:14px}
+.fit p{margin:4px 0 0;font-size:15px;color:var(--sub)}
+.disc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+@media print{header.top,.banner,.copy,.chip,#play{display:none}.lane{opacity:1;transform:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<div class="banner">A private project to help organizations increase their security, built from public Microsoft and MITRE sources. Not an official Microsoft publication. <a href="#disclaimer">Read the disclaimer</a></div>
+<header class="top"><div class="topin">
+<a class="brand" href="#overview">Secure<span>Tenant</span>Kit</a>
+<nav class="main" aria-label="Sections"><ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#threats">Threats</a></li>
+<li><a href="#coverage">ATT&amp;CK Coverage</a></li>
+<li><a href="#speed">Machine Speed</a></li>
+<li><a href="#whitespots">White Spots</a></li>
+<li><a href="#checklist">Checklist</a></li>
+<li><a href="#detections">Detections</a></li>
+<li><a href="#perception">Perception</a></li>
+<li><a href="#kit">Documents &amp; Scripts</a></li>
+<li><a href="#learn">Learn</a></li>
+<li><a href="#sources">Sources</a></li>
+</ul></nav></div></header>
+
+<main>
+<section id="overview" class="hero">
+<p class="eyebrow">Security Guidance · Updated 20 December 2026</p>
+<h1>Defending at Machine Speed With Microsoft Security</h1>
+<p class="lead">Attackers now use AI to chain known techniques in minutes. These notes show what Microsoft Defender already covers across MITRE ATT&amp;CK, which controls act without waiting for a person, and how Microsoft Perception helps you find and close gaps sooner.</p>
+<div class="cta">
+<a class="btn primary" href="#checklist">Start with the checklist</a>
+<a class="btn" href="https://github.com/AzFrameworks/SecureTenantKit/blob/main/docs/MITRE%20ATT%26CK%20Coverage%20and%20Agentic%20Attack%20Disruption.pdf" target="_blank" rel="noopener">Read the ATT&amp;CK paper</a>
+<a class="btn" href="https://github.com/AzFrameworks/SecureTenantKit/blob/main/docs/Microsoft%20Perception%20Introduction%20and%20Learning%20Guide.pdf" target="_blank" rel="noopener">Read the Perception guide</a>
+</div>
+<div class="grid3">
+<article class="card take"><span class="n">01</span><h3>Not New Tricks, New Speed</h3><p>Agentic attacks use the same ATT&amp;CK techniques as before. What shrinks is the time between them.</p></article>
+<article class="card take"><span class="n">02</span><h3>Only Automation Acts at Night</h3><p>When the attacker works at machine speed, only prevention and automatic disruption change the outcome in the first minutes.</p></article>
+<article class="card take"><span class="n">03</span><h3>Most Tools Are Already There</h3><p>What is often missing is the configuration that lets them act. That is work you can start today.</p></article>
+</div>
+<p class="quote">“ATT&amp;CK cannot be detected as a framework. It is a catalog of adversary behavior, not an attack path. Coverage is built technique by technique.”<br><span class="src">MITRE ATT&amp;CK Coverage and Agentic Attack Disruption, Section 1</span></p>
+</section>
+
+<section id="threats">
+<p class="eyebrow">The Threat Landscape</p>
+<h2>Why Time Is the Problem</h2>
+<p class="lead">Each figure carries its source. Figures from different reports measure different things, so don't add them up.</p>
+<div class="stats">
+<div class="stat"><b>+32%</b><p>Identity-based attacks in the first half of 2025, and more than 97% of them were password attacks.</p><span class="src">Microsoft Digital Defense Report 2025 <a class="cite" href="#ref-mddr" title="Microsoft Digital Defense Report 2025">[16]</a></span></div>
+<div class="stat"><b>3×</b><p>AI-driven phishing is about three times more effective than traditional campaigns.</p><span class="src">Microsoft Digital Defense Report 2025 <a class="cite" href="#ref-mddr" title="Microsoft Digital Defense Report 2025">[16]</a></span></div>
+<div class="stat"><b>&gt;50%</b><p>Of cyberattacks with known motives were driven by extortion or ransomware.</p><span class="src">Microsoft On the Issues, Oct 2025 <a class="cite" href="#ref-mddr-blog" title="Microsoft On the Issues, 16 October 2025: Microsoft Digital Defense Report 2025">[17]</a></span></div>
+<div class="stat"><b>&gt;40%</b><p>Of ransomware attacks have a hybrid component, crossing on-premises and cloud.</p><span class="src">Microsoft Digital Defense Report 2025 <a class="cite" href="#ref-mddr" title="Microsoft Digital Defense Report 2025">[16]</a></span></div>
+<div class="stat"><b>99%</b><p>Confidence level or higher that Microsoft states for automatic attack disruption containment actions.</p><span class="src">Microsoft Learn <a class="cite" href="#ref-disrupt" title="Microsoft Learn: Automatic attack disruption in Microsoft Defender">[1]</a></span></div>
+<div class="stat"><b>15</b><p>Tactics in the ATT&amp;CK v20.1 Enterprise matrix. v19 split Defense Evasion into Stealth and Defense Impairment.</p><span class="src">MITRE ATT&amp;CK <a class="cite" href="#ref-attack-tac" title="MITRE ATT&amp;CK: Enterprise tactics">[12]</a><a class="cite" href="#ref-attack-v19" title="MITRE ATT&amp;CK: Updates, April 2026 (v19)">[13]</a></span></div>
+</div>
+<p class="note">There is a second meaning of “agentic attacks”: attacks against AI agents and the identities they use, such as OAuth apps with broad consent, service principals and agent identities. MITRE ATLAS is the companion knowledge base for those <a class="cite" href="#ref-atlas" title="MITRE ATLAS">[15]</a>.</p>
+</section>
+
+<section id="coverage">
+<p class="eyebrow">MITRE ATT&amp;CK v20.1</p>
+<h2>Built-In Coverage, Tactic by Tactic</h2>
+<p class="lead">Select a tactic to see example techniques, the Microsoft controls that cover them and the configuration to check. Filter to see where Defender can act on its own.</p>
+<div class="legend" role="group" aria-label="Filter tactics">
+<button class="chip" type="button" data-f="all" aria-pressed="true">All tactics</button>
+<button class="chip" type="button" data-f="P" aria-pressed="false">Prevent</button>
+<button class="chip" type="button" data-f="D" aria-pressed="false">Detect</button>
+<button class="chip" type="button" data-f="A" aria-pressed="false">Auto-disrupt</button>
+<button class="chip" type="button" data-f="R" aria-pressed="false">Auto-remediate</button>
+</div>
+<p class="note"><span class="tb prevent">P</span> Prevent &nbsp; <span class="tb detect">D</span> Detect &nbsp; <span class="tb disrupt">A</span> Auto-disrupt &nbsp; <span class="tb remediate">R</span> Auto-remediate &nbsp;·&nbsp; Top edge: <span class="pill r-green">Strong</span> <span class="pill r-amber">Partial</span> <span class="pill r-grey">Outside the Tenant</span></p>
+<div class="tiles">
+<button class="tile r-grey" type="button" data-i="0" data-types="D" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">01</span><span class="tname">Reconnaissance</span><span class="tid">TA0043</span><span class="tbadges"><span class="tb detect" title="Detect">D</span></span></button>
+<button class="tile r-grey" type="button" data-i="1" data-types="D" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">02</span><span class="tname">Resource Development</span><span class="tid">TA0042</span><span class="tbadges"><span class="tb detect" title="Detect">D</span></span></button>
+<button class="tile r-green" type="button" data-i="2" data-types="PDAR" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">03</span><span class="tname">Initial Access</span><span class="tid">TA0001</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span><span class="tb remediate" title="Auto-remediate">R</span></span></button>
+<button class="tile r-green" type="button" data-i="3" data-types="PDR" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">04</span><span class="tname">Execution</span><span class="tid">TA0002</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb remediate" title="Auto-remediate">R</span></span></button>
+<button class="tile r-amber" type="button" data-i="4" data-types="PDR" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">05</span><span class="tname">Persistence</span><span class="tid">TA0003</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb remediate" title="Auto-remediate">R</span></span></button>
+<button class="tile r-amber" type="button" data-i="5" data-types="PDA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">06</span><span class="tname">Privilege Escalation</span><span class="tid">TA0004</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+<button class="tile r-amber" type="button" data-i="6" data-types="PD" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">07</span><span class="tname">Stealth</span><span class="tid">TA0005</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span></span></button>
+<button class="tile r-amber" type="button" data-i="7" data-types="PDA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">08</span><span class="tname">Defense Impairment</span><span class="tid">TA0112</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+<button class="tile r-green" type="button" data-i="8" data-types="PDA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">09</span><span class="tname">Credential Access</span><span class="tid">TA0006</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+<button class="tile r-amber" type="button" data-i="9" data-types="D" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">10</span><span class="tname">Discovery</span><span class="tid">TA0007</span><span class="tbadges"><span class="tb detect" title="Detect">D</span></span></button>
+<button class="tile r-green" type="button" data-i="10" data-types="DA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">11</span><span class="tname">Lateral Movement</span><span class="tid">TA0008</span><span class="tbadges"><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+<button class="tile r-green" type="button" data-i="11" data-types="DA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">12</span><span class="tname">Collection</span><span class="tid">TA0009</span><span class="tbadges"><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+<button class="tile r-amber" type="button" data-i="12" data-types="PDA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">13</span><span class="tname">Command and Control</span><span class="tid">TA0011</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb detect" title="Detect">D</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+<button class="tile r-amber" type="button" data-i="13" data-types="D" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">14</span><span class="tname">Exfiltration</span><span class="tid">TA0010</span><span class="tbadges"><span class="tb detect" title="Detect">D</span></span></button>
+<button class="tile r-green" type="button" data-i="14" data-types="PA" aria-controls="tactic-detail" aria-pressed="false"><span class="tnum">15</span><span class="tname">Impact</span><span class="tid">TA0040</span><span class="tbadges"><span class="tb prevent" title="Prevent">P</span><span class="tb disrupt" title="Auto-disrupt">A</span></span></button>
+</div>
+<div class="tdpanel" id="tactic-detail" aria-live="polite">
+<p class="note" id="tactic-hint">Select a tactic above to see the detail.</p>
+<div class="tdetail" data-i="0" hidden>
+<h3>Reconnaissance <span class="muted">(TA0043)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1595 Active Scanning</li><li>T1589 Gather Victim Identity Information</li><li>T1598 Phishing for Information</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Anti-phishing in Defender for Office 365 (T1598 only); threat intelligence in Defender</p></div>
+<div><span class="k">Coverage Type</span><p>Detect</p></div>
+<div><span class="k">Configuration to Check</span><p>None; the activity happens outside the tenant</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-grey">Outside the Tenant</span></p></div>
+</div></div>
+<div class="tdetail" data-i="1" hidden>
+<h3>Resource Development <span class="muted">(TA0042)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1583 Acquire Infrastructure</li><li>T1585 Establish Accounts</li><li>T1588 Obtain Capabilities</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>URL and domain reputation in Defender for Office 365 and network protection</p></div>
+<div><span class="k">Coverage Type</span><p>Detect</p></div>
+<div><span class="k">Configuration to Check</span><p>None</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-grey">Outside the Tenant</span></p></div>
+</div></div>
+<div class="tdetail" data-i="2" hidden>
+<h3>Initial Access <span class="muted">(TA0001)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1566 Phishing</li><li>T1078.004 Cloud Accounts</li><li>T1190 Exploit Public-Facing Application</li><li>T1133 External Remote Services</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Safe Links, Safe Attachments, ZAP; risk-based Conditional Access; phishing-resistant MFA; AiTM and BEC disruption; vulnerability management</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-disrupt, Auto-remediate</p></div>
+<div><span class="k">Configuration to Check</span><p>Standard or Strict preset policies; ZAP for Teams; user and sign-in risk policies; authentication strength for administrators</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-green">Strong</span></p></div>
+</div></div>
+<div class="tdetail" data-i="3" hidden>
+<h3>Execution <span class="muted">(TA0002)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1059.001 PowerShell</li><li>T1204 User Execution</li><li>T1047 Windows Management Instrumentation</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Defender Antivirus, ASR rules, AMSI, EDR in block mode, automated investigation and response (AIR)</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-remediate</p></div>
+<div><span class="k">Configuration to Check</span><p>ASR rules in block mode after audit; EDR in block mode on; Full automation for client device groups</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-green">Strong</span></p></div>
+</div></div>
+<div class="tdetail" data-i="4" hidden>
+<h3>Persistence <span class="muted">(TA0003)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1098.003 Additional Cloud Roles</li><li>T1098.007 Additional Local or Domain Groups</li><li>T1053 Scheduled Task/Job</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>EDR detections; Defender for Identity group-change detections; app governance; Privileged Identity Management (PIM)</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-remediate</p></div>
+<div><span class="k">Configuration to Check</span><p>PIM for all privileged roles; custom detections 4 and 5</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="5" hidden>
+<h3>Privilege Escalation <span class="muted">(TA0004)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1068 Exploitation for Privilege Escalation</li><li>T1484.001 Group Policy Modification</li><li>T1078 Valid Accounts</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Exploit protection and EDR; Defender for Identity; predictive shielding GPO hardening (preview)</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Decision on preview features; critical asset tagging</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="6" hidden>
+<h3>Stealth <span class="muted">(TA0005)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1036 Masquerading</li><li>T1027 Obfuscated Files or Information</li><li>T1218 System Binary Proxy Execution</li><li>T1564.008 Email Hiding Rules</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>EDR behavior detections, AMSI, ASR rules; inbox-rule detections in Defender for Office 365</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect</p></div>
+<div><span class="k">Configuration to Check</span><p>ASR rules; mailbox auditing; custom detection 6</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="7" hidden>
+<h3>Defense Impairment <span class="muted">(TA0112)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1685 Disable or Modify Tools (formerly T1562.001)</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Tamper protection; tamper alerts; predictive shielding Safeboot hardening (preview); custom detections 3 and 8</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Tamper protection on all devices; alerting on exclusion changes</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="8" hidden>
+<h3>Credential Access <span class="muted">(TA0006)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1003.001 LSASS Memory</li><li>T1110.003 Password Spraying</li><li>T1557 Adversary-in-the-Middle</li><li>T1558.003 Kerberoasting</li><li>T1539 Steal Web Session Cookie</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>LSASS ASR rule; Defender for Identity; ID Protection; token protection; Continuous Access Evaluation; AiTM and compromised-user disruption</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Token protection for administrators; Defender for Identity sensors on all domain controllers</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-green">Strong</span></p></div>
+</div></div>
+<div class="tdetail" data-i="9" hidden>
+<h3>Discovery <span class="muted">(TA0007)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1087 Account Discovery</li><li>T1069 Permission Groups Discovery</li><li>T1018 Remote System Discovery</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Defender for Identity reconnaissance detections; honeytoken tags; EDR</p></div>
+<div><span class="k">Coverage Type</span><p>Detect</p></div>
+<div><span class="k">Configuration to Check</span><p>Tag two or three honeytoken accounts</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="10" hidden>
+<h3>Lateral Movement <span class="muted">(TA0008)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1021 Remote Services</li><li>T1550.002 Pass the Hash</li><li>T1550.003 Pass the Ticket</li><li>T1570 Lateral Tool Transfer</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Contain device, contain user, contain IP, automatic device isolation; Defender for Identity; disable user; Exposure Management attack paths</p></div>
+<div><span class="k">Coverage Type</span><p>Detect, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Standard discovery; sensor version; server device groups and exclusions</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-green">Strong</span></p></div>
+</div></div>
+<div class="tdetail" data-i="11" hidden>
+<h3>Collection <span class="muted">(TA0009)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1114.003 Email Forwarding Rule</li><li>T1213 Data from Information Repositories</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Defender for Office 365 and Defender for Cloud Apps detections; BEC disruption</p></div>
+<div><span class="k">Coverage Type</span><p>Detect, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Mailbox auditing; external auto-forwarding off</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-green">Strong</span></p></div>
+</div></div>
+<div class="tdetail" data-i="12" hidden>
+<h3>Command and Control <span class="muted">(TA0011)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1071 Application Layer Protocol</li><li>T1105 Ingress Tool Transfer</li><li>T1219 Remote Access Tools</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Network protection; custom indicators; web content filtering; contain IP (preview)</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Detect, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Network protection in block mode; block unapproved remote access tools</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="13" hidden>
+<h3>Exfiltration <span class="muted">(TA0010)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1567 Exfiltration Over Web Service</li><li>T1048 Exfiltration Over Alternative Protocol</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Defender for Cloud Apps activity and session policies; network protection</p></div>
+<div><span class="k">Coverage Type</span><p>Detect</p></div>
+<div><span class="k">Configuration to Check</span><p>Mass-download policies; data loss prevention is a separate topic</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-amber">Partial</span></p></div>
+</div></div>
+<div class="tdetail" data-i="14" hidden>
+<h3>Impact <span class="muted">(TA0040)</span></h3>
+<div class="kv">
+<div><span class="k">Example Techniques (v20.1)</span><ul><li>T1486 Data Encrypted for Impact</li><li>T1490 Inhibit System Recovery</li><li>T1657 Financial Theft</li></ul></div>
+<div><span class="k">Microsoft Controls</span><p>Ransomware ASR rule; controlled folder access (optional); disruption of human-operated ransomware and BEC</p></div>
+<div><span class="k">Coverage Type</span><p>Prevent, Auto-disrupt</p></div>
+<div><span class="k">Configuration to Check</span><p>Ransomware ASR rule in block mode; isolated backups</p></div>
+<div><span class="k">Overall</span><p><span class="pill r-green">Strong</span></p></div>
+</div></div>
+</div>
+<p class="note">The overall rating is a summary of the paper's Table 1 for an environment with the Defender XDR workloads, Entra ID Protection and Intune deployed and no Microsoft Sentinel. Your rating depends on your configuration. Several controls are in preview and can change. Mappings made before April 2026 use outdated IDs; for example, T1685 replaced T1562.001 <a class="cite" href="#ref-attack-v19" title="MITRE ATT&amp;CK: Updates, April 2026 (v19)">[13]</a><a class="cite" href="#ref-t1685" title="MITRE ATT&amp;CK: T1685 Disable or Modify Tools">[14]</a>.</p>
+</section>
+
+<section id="speed">
+<p class="eyebrow">Disruption at Machine Speed</p>
+<h2>A Friday Night, Played Twice</h2>
+<p class="lead">The same attack chain, once with detection only and once with prevention and automatic attack disruption in place. Press play to step through it.</p>
+<p><button class="btn primary" type="button" id="play">▶ Play the attack</button> <span class="note">Illustrative scenario based on the paper's controls, not measured timings.</span></p>
+<div class="rhead" aria-hidden="true"><div>Attack Step</div><div>Detection Only</div><div>Prevention and Automatic Disruption</div></div>
+<ol class="replay" id="replay">
+<li class="step" data-s="0"><div class="sname"><span class="snum">1</span>Initial Access<small>A user opens a convincing AI-written phishing message and signs in on an adversary-in-the-middle page.</small></div><div class="lane la"><span>Alert raised. Nobody is on shift.</span></div><div class="lane lb"><span>Safe Links can block the page. If the sign-in still happens, AiTM disruption disables the user and revokes the sessions.</span></div></li>
+<li class="step" data-s="1"><div class="sname"><span class="snum">2</span>Credential Access<small>The stolen session token is replayed from attacker infrastructure.</small></div><div class="lane la"><span>Alert raised. Still waiting.</span></div><div class="lane lb"><span>Already contained: the revoked session is rejected at the next request (CAE).</span></div></li>
+<li class="step" data-s="2"><div class="sname"><span class="snum">3</span>Persistence and Collection<small>An inbox rule hides replies, a new app consent and a role assignment follow.</small></div><div class="lane la"><span>Alerts raised. Still waiting.</span></div><div class="lane lb"><span>Not reached. Custom detections 4, 6 and 7 would record any attempt.</span></div></li>
+<li class="step" data-s="3"><div class="sname"><span class="snum">4</span>Lateral Movement<small>The attacker moves to servers with remote services and stolen credentials.</small></div><div class="lane la"><span>Alert raised. Still waiting.</span></div><div class="lane lb"><span>Not reached. Contain user and contain device would cut the path.</span></div></li>
+<li class="step" data-s="4"><div class="sname"><span class="snum">5</span>Impact<small>Defender exclusions are added and data is encrypted.</small></div><div class="lane la"><span>Monday morning: systems are locked.</span></div><div class="lane lb"><span>Not reached. Business continues.</span></div></li>
+</ol>
+<div class="cols">
+<div class="panel p-yes"><h3>Acts Without a Human</h3><ul>
+<li><b>Prevention</b><span>ASR rules, network protection, tamper protection, Safe Links, Conditional Access. Inline, before the technique succeeds.</span></li>
+<li><b>Automatic Attack Disruption</b><span>Contain user, device and IP, disable user, revoke session on a high-confidence incident <a class="cite" href="#ref-disrupt" title="Microsoft Learn: Automatic attack disruption in Microsoft Defender">[1]</a>.</span></li>
+<li><b>Automatic Device Isolation (Preview)</b><span>Workstations only; undone automatically after a time window <a class="cite" href="#ref-disrupt-cfg" title="Microsoft Learn: Configure automatic attack disruption in Microsoft Defender XDR">[2]</a>.</span></li>
+<li><b>Zero-Hour Auto Purge</b><span>Removes mail after a verdict changes post-delivery <a class="cite" href="#ref-zap" title="Microsoft Learn: Zero-hour auto purge in Microsoft Defender for Office 365">[4]</a>.</span></li>
+<li><b>Risk-Based Conditional Access and CAE</b><span>At the next sign-in or critical event.</span></li>
+<li><b>AIR at Full Automation and Custom Detections With Actions</b><span>After an alert; custom rules run from continuous (NRT) to every 24 hours <a class="cite" href="#ref-cd" title="Microsoft Learn: Create custom detection rules in Microsoft Defender XDR">[8]</a>.</span></li>
+</ul></div>
+<div class="panel p-no"><h3>Waits for a Person</h3><ul>
+<li><b>AIR on Servers at Semi Automation</b><span>Remediation actions wait for approval. Keep Semi, but define a weekend approval path.</span></li>
+<li><b>Perception Playbooks (Partly)</b><span>Triage alert and Investigate attack can run automatically through automation rules. Remediation and new detections wait for approval <a class="cite" href="#ref-perc-ov" title="Microsoft Learn: What is Microsoft Perception?">[18]</a>.</span></li>
+<li><b>Security Copilot Agents</b><span>Triage only, within minutes. An analyst decides on containment.</span></li>
+<li><b>Investigation, Eradication and Recovery</b><span>Hours. Needs an on-call roster and an incident response retainer.</span></li>
+<li><b>Pending Actions in the Action Center</b><span>Turn on email notifications for response actions.</span></li>
+</ul></div>
+</div>
+<p class="note">Agents reduce analyst workload and triage at machine speed, but none of them, Perception agents included, is a containment control. Containment at machine speed remains the task of automatic attack disruption <a class="cite" href="#ref-disrupt" title="Microsoft Learn: Automatic attack disruption in Microsoft Defender">[1]</a>.</p>
+<p class="note">Semi automation still allows attack disruption without manual approval. A device group is excluded from automated containment only with “no automated response”, which Microsoft does not recommend. For critical servers, use attack disruption exclusions for named assets instead <a class="cite" href="#ref-disrupt-cfg" title="Microsoft Learn: Configure automatic attack disruption in Microsoft Defender XDR">[2]</a>.</p>
+</section>
+
+<section id="whitespots">
+<p class="eyebrow">What Is Still Open</p>
+<h2>White Spots</h2>
+<p class="lead">A white spot is a tactic, asset class or time window where you would neither prevent nor detect an attack, or would detect it without being able to act in time. Configuration gaps can be fixed now; product gaps need a decision.</p>
+<div class="legend" role="group" aria-label="Filter white spots">
+<button class="chip" type="button" data-w="all" aria-pressed="true">All</button>
+<button class="chip" type="button" data-w="config" aria-pressed="false">Configuration Gap</button>
+<button class="chip" type="button" data-w="product" aria-pressed="false">Product Gap</button>
+<button class="chip" type="button" data-w="ops" aria-pressed="false">Operational Gap</button>
+<button class="chip" type="button" data-w="inherent" aria-pressed="false">Inherent</button>
+</div>
+<div class="wsgrid">
+<article class="ws w-product" data-ws="product"><span class="wtag">Product Gap</span><h4>No Microsoft Sentinel</h4><p><b>Impact:</b> No ATT&amp;CK coverage page, no SOAR playbooks, no cross-source analytics, 30 days of raw hunting data, no firewall, OT or AWS data.</p><p><b>Mitigation:</b> Measure coverage with Advanced Hunting; decide on Sentinel.</p></article>
+<article class="ws w-product" data-ws="product"><span class="wtag">Product Gap</span><h4>OT and ICS</h4><p><b>Impact:</b> No asset inventory or protocol detections for engineering networks without Defender for IoT.</p><p><b>Mitigation:</b> Separate OT security assessment; network segmentation; evaluate Defender for IoT.</p></article>
+<article class="ws w-product" data-ws="product"><span class="wtag">Product Gap</span><h4>Non-Windows Parity</h4><p><b>Impact:</b> Fewer prevention controls on macOS and Linux than on Windows.</p><p><b>Mitigation:</b> Verify EDR, tamper protection and network protection on non-Windows devices.</p></article>
+<article class="ws w-product" data-ws="product"><span class="wtag">Product Gap</span><h4>Third-Party SaaS Without Connector</h4><p><b>Impact:</b> No activity data and no disruption actions; Okta and AWS actions need Sentinel.</p><p><b>Mitigation:</b> Connect critical SaaS to Defender for Cloud Apps where a connector exists.</p></article>
+<article class="ws w-product" data-ws="product"><span class="wtag">Product Gap</span><h4>AI Agents and Non-Human Identities</h4><p><b>Impact:</b> Service principals, OAuth apps and agent identities act without MFA and outside user risk policies.</p><p><b>Mitigation:</b> App governance and consent restrictions; inventory agents and workload identities, including Perception agent identities, and make sure Conditional Access, lifecycle and cleanup automation don&#x27;t disable them.</p></article>
+<article class="ws w-config" data-ws="config"><span class="wtag">Configuration Gap</span><h4>Servers on Semi or No Automation</h4><p><b>Impact:</b> AIR remediation waits for approval at night.</p><p><b>Mitigation:</b> Keep Semi; use named exclusions; define an approval path for weekends.</p></article>
+<article class="ws w-config" data-ws="config"><span class="wtag">Configuration Gap</span><h4>Unmanaged and Undiscovered Devices</h4><p><b>Impact:</b> Contain device and contain IP rely on onboarded devices and Standard discovery.</p><p><b>Mitigation:</b> Standard discovery; onboard servers and clients; review the unmanaged device inventory.</p></article>
+<article class="ws w-ops" data-ws="ops"><span class="wtag">Operational Gap</span><h4>Preview Features</h4><p><b>Impact:</b> Contain IP, predictive shielding and automatic device isolation are in preview; behavior can change.</p><p><b>Mitigation:</b> Enable deliberately and document the decision.</p></article>
+<article class="ws w-ops" data-ws="ops"><span class="wtag">Operational Gap</span><h4>Approval Gaps on Weekends and Holidays</h4><p><b>Impact:</b> Pending actions in the Action center wait for an analyst.</p><p><b>Mitigation:</b> Email notifications for response actions; an on-call roster for weekends and holidays.</p></article>
+<article class="ws w-inherent" data-ws="inherent"><span class="wtag">Inherent</span><h4>Reconnaissance and Resource Development</h4><p><b>Impact:</b> The activity happens outside the tenant.</p><p><b>Mitigation:</b> Threat intelligence; phishing-resistant MFA reduces the value of harvested data.</p></article>
+<article class="ws w-inherent" data-ws="inherent"><span class="wtag">Inherent</span><h4>Custom Detection Limits</h4><p><b>Impact:</b> 150 alerts per run; NRT only for single-table queries without joins; fixed lookback.</p><p><b>Mitigation:</b> Design rules within the limits.</p></article>
+</div>
+</section>
+
+<section id="checklist">
+<p class="eyebrow">Your Action</p>
+<h2>Let Disruption Act: The Prerequisites</h2>
+<p class="lead">Automatic attack disruption only works when its prerequisites are in place. Tick what you have done. Your progress is saved in this browser only.</p>
+<div class="progress"><div class="bar"><i id="pbar"></i></div><b id="ptext">0 of 0</b><button class="chip" type="button" id="preset">Reset</button></div>
+<div class="checks">
+<div class="cgroup"><h4>Endpoint</h4><ul>
+<li><label><input type="checkbox" data-k="c0"> <span>Defender for Endpoint device groups: Full automation for clients, Semi automation for servers</span></label></li>
+<li><label><input type="checkbox" data-k="c1"> <span>Standard device discovery turned on</span></label></li>
+<li><label><input type="checkbox" data-k="c2"> <span>Defender for Endpoint sensor on the current release (v10.8470 or later for contain user)</span></label></li>
+<li><label><input type="checkbox" data-k="c3"> <span>Attack surface reduction rules in block mode after an audit period</span></label></li>
+<li><label><input type="checkbox" data-k="c4"> <span>Tamper protection on for all devices</span></label></li>
+</ul></div>
+<div class="cgroup"><h4>Identity</h4><ul>
+<li><label><input type="checkbox" data-k="c5"> <span>Defender for Identity sensors on all domain controllers, with the action account configured</span></label></li>
+<li><label><input type="checkbox" data-k="c6"> <span>Risk-based Conditional Access: user and sign-in risk policies</span></label></li>
+<li><label><input type="checkbox" data-k="c7"> <span>Phishing-resistant MFA and token protection for all administrators</span></label></li>
+<li><label><input type="checkbox" data-k="c8"> <span>Privileged Identity Management for all privileged roles</span></label></li>
+</ul></div>
+<div class="cgroup"><h4>Email and Apps</h4><ul>
+<li><label><input type="checkbox" data-k="c9"> <span>Microsoft 365 connector in Defender for Cloud Apps with all options</span></label></li>
+<li><label><input type="checkbox" data-k="c10"> <span>Mailbox auditing on; external auto-forwarding off</span></label></li>
+<li><label><input type="checkbox" data-k="c11"> <span>ZAP on for email and Teams</span></label></li>
+</ul></div>
+<div class="cgroup"><h4>Operations</h4><ul>
+<li><label><input type="checkbox" data-k="c12"> <span>Attack disruption exclusions only for named critical servers</span></label></li>
+<li><label><input type="checkbox" data-k="c13"> <span>Email notifications for response actions and an on-call roster for weekends and holidays</span></label></li>
+<li><label><input type="checkbox" data-k="c14"> <span>Custom detections 1, 3 and 4 enabled as alert-only, then the rest after tuning</span></label></li>
+</ul></div>
+<div class="cgroup"><h4>Agents and Apps</h4><ul>
+<li><label><input type="checkbox" data-k="c15"> <span>Inventory of AI agents, OAuth apps and workload identities, with app governance policies</span></label></li>
+<li><label><input type="checkbox" data-k="c16"> <span>If you use Perception: agent identities and agent users are not blocked by Conditional Access, lifecycle or cleanup automation</span></label></li>
+<li><label><input type="checkbox" data-k="c17"> <span>If you use Perception: start with the Threat Intelligence and Triage agents, and set a monthly budget with notifications</span></label></li>
+</ul></div>
+</div>
+<p class="note">The Defender XDR settings assessment script in the kit checks most of these items read-only. See <a href="#kit">Documents and scripts</a>.</p>
+</section>
+
+<section id="detections">
+<p class="eyebrow">Custom Detections</p>
+<h2>A Starter Set of Eight Rules</h2>
+<p class="lead">Rules for gaps that built-in alerts don't cover in this form. Test each query in Advanced Hunting first, and turn on automatic actions only after a tuning period without false positives.</p>
+<div class="legend" role="group" aria-label="Filter rules">
+<button class="chip" type="button" data-r="all" aria-pressed="true">All rules</button>
+<button class="chip" type="button" data-r="nrt" aria-pressed="false">Continuous (NRT)</button>
+<button class="chip" type="button" data-r="hourly" aria-pressed="false">Every hour</button>
+</div>
+<div class="rules" id="rules">
+<details class="rule" data-freq="hourly">
+<summary><span class="rnum">1</span><span class="rtitle">Break-Glass Account Sign-In <span class="pill start">Start Here</span></span><span class="pill hourly">Every hour</span></summary>
+<div class="rbody">
+<p>Every sign-in of an emergency access account must be investigated. Replace the two values with the object IDs of your emergency access accounts.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1078.004 Cloud Accounts</dd></div><div><dt>Table</dt><dd>EntraIdSignInEvents</dd></div><div><dt>Recommended Automatic Action</dt><dd>None. High-severity alert and email notification. Disabling a break-glass account during an incident would remove the last way in.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql0">Copy query</button><pre><code id="kql0">let BreakGlassIds = dynamic([&quot;BREAKGLASS-OBJECT-ID-1&quot;, &quot;BREAKGLASS-OBJECT-ID-2&quot;]);
+EntraIdSignInEvents
+| where AccountObjectId in (BreakGlassIds)
+| project Timestamp, ReportId, AccountObjectId, AccountUpn, IPAddress, Country,
+          Application, ErrorCode, DeviceName, ConditionalAccessStatus</code></pre></div>
+</div></details>
+<details class="rule" data-freq="hourly">
+<summary><span class="rnum">2</span><span class="rtitle">Administrator Sign-In From an Unmanaged Device</span><span class="pill hourly">Every hour</span></summary>
+<div class="rbody">
+<p>Successful sign-ins of privileged role holders from devices that are neither managed nor compliant. Confirm the role list in IdentityInfo first; if AssignedRoles is empty in your tenant, use a static list of administrator object IDs.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1078.004 Cloud Accounts</dd></div><div><dt>Table</dt><dd>EntraIdSignInEvents, IdentityInfo</dd></div><div><dt>Recommended Automatic Action</dt><dd>Alert first; later mark user as compromised.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql1">Copy query</button><pre><code id="kql1">let PrivilegedRoles = dynamic([&quot;Global Administrator&quot;, &quot;Privileged Role Administrator&quot;,
+    &quot;Security Administrator&quot;, &quot;Exchange Administrator&quot;, &quot;Intune Administrator&quot;,
+    &quot;Conditional Access Administrator&quot;]);
+let Admins = IdentityInfo
+| where Timestamp &gt; ago(14d)
+| where AssignedRoles has_any (PrivilegedRoles)
+| distinct AccountObjectId;
+EntraIdSignInEvents
+| where AccountObjectId in (Admins)
+| where ErrorCode == 0
+| where IsManaged != 1 or IsCompliant != 1
+| project Timestamp, ReportId, AccountObjectId, AccountUpn, DeviceName, DeviceTrustType,
+          IsManaged, IsCompliant, IPAddress, Country, Application</code></pre></div>
+</div></details>
+<details class="rule" data-freq="nrt">
+<summary><span class="rnum">3</span><span class="rtitle">Defender Antivirus Exclusion Added <span class="pill start">Start Here</span></span><span class="pill nrt">Continuous (NRT)</span></summary>
+<div class="rbody">
+<p>Adversaries add exclusions so that ransomware is not scanned. Exclusions deployed by Intune or Group Policy also appear; exclude the management processes you observe during tuning.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1685 Disable or Modify Tools (formerly T1562.001)</dd></div><div><dt>Table</dt><dd>DeviceRegistryEvents</dd></div><div><dt>Recommended Automatic Action</dt><dd>Clients: collect investigation package, then isolate after tuning. Servers: alert only.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql2">Copy query</button><pre><code id="kql2">DeviceRegistryEvents
+| where ActionType in (&quot;RegistryValueSet&quot;, &quot;RegistryKeyCreated&quot;)
+| where RegistryKey contains @&quot;\Microsoft\Windows Defender\Exclusions&quot;
+| where InitiatingProcessFileName !in~ (&quot;MsMpEng.exe&quot;, &quot;omadmclient.exe&quot;)
+| project Timestamp, ReportId, DeviceId, DeviceName, RegistryKey, RegistryValueName,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName</code></pre></div>
+</div></details>
+<details class="rule" data-freq="nrt">
+<summary><span class="rnum">4</span><span class="rtitle">Privileged Role Assigned Outside PIM <span class="pill start">Start Here</span></span><span class="pill nrt">Continuous (NRT)</span></summary>
+<div class="rbody">
+<p>Role activations through PIM are performed by the MS-PIM service; a direct assignment by any other actor bypasses approval and time limits. Confirm the exact ActionType values in your tenant first.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1098.003 Additional Cloud Roles</dd></div><div><dt>Table</dt><dd>CloudAppEvents</dd></div><div><dt>Recommended Automatic Action</dt><dd>Alert only.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql3">Copy query</button><pre><code id="kql3">CloudAppEvents
+| where ActionType in~ (&quot;Add member to role.&quot;, &quot;Add member to role&quot;)
+| where AccountDisplayName !has &quot;MS-PIM&quot;
+| project Timestamp, ReportId, AccountObjectId, AccountDisplayName, ActionType,
+          ObjectName, IPAddress, RawEventData</code></pre></div>
+</div></details>
+<details class="rule" data-freq="hourly">
+<summary><span class="rnum">5</span><span class="rtitle">Local Administrator Added on a Server</span><span class="pill hourly">Every hour</span></summary>
+<div class="rbody">
+<p>Additions to the local Administrators group (SID S-1-5-32-544) on servers. The join limits the rule to servers and prevents NRT, so it runs every hour.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1098.007 Additional Local or Domain Groups</dd></div><div><dt>Table</dt><dd>DeviceEvents, DeviceInfo</dd></div><div><dt>Recommended Automatic Action</dt><dd>Alert only. Servers are never isolated by a custom rule.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql4">Copy query</button><pre><code id="kql4">let Servers = DeviceInfo
+| where Timestamp &gt; ago(1d)
+| where DeviceType == &quot;Server&quot;
+| distinct DeviceId;
+DeviceEvents
+| where ActionType == &quot;UserAccountAddedToLocalGroup&quot;
+| extend GroupSid = tostring(parse_json(AdditionalFields).GroupSid)
+| where GroupSid == &quot;S-1-5-32-544&quot;
+| where DeviceId in (Servers)
+| project Timestamp, ReportId, DeviceId, DeviceName, AccountSid, GroupSid,
+          InitiatingProcessAccountName, InitiatingProcessFileName</code></pre></div>
+</div></details>
+<details class="rule" data-freq="nrt">
+<summary><span class="rnum">6</span><span class="rtitle">Inbox Rule That Forwards or Hides Mail</span><span class="pill nrt">Continuous (NRT)</span></summary>
+<div class="rbody">
+<p>Forwarding and deletion rules are typical after an AiTM or BEC compromise. Built-in detections cover many cases; this rule gives you your own record of every such rule.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1114.003 Email Forwarding Rule; T1564.008 Email Hiding Rules</dd></div><div><dt>Table</dt><dd>CloudAppEvents</dd></div><div><dt>Recommended Automatic Action</dt><dd>Alert. BEC disruption covers confirmed compromise.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql5">Copy query</button><pre><code id="kql5">CloudAppEvents
+| where ActionType in (&quot;New-InboxRule&quot;, &quot;Set-InboxRule&quot;)
+| where RawEventData has_any (&quot;ForwardTo&quot;, &quot;ForwardAsAttachmentTo&quot;, &quot;RedirectTo&quot;, &quot;DeleteMessage&quot;, &quot;MoveToFolder&quot;)
+| project Timestamp, ReportId, AccountObjectId, AccountDisplayName, ActionType, IPAddress, RawEventData</code></pre></div>
+</div></details>
+<details class="rule" data-freq="nrt">
+<summary><span class="rnum">7</span><span class="rtitle">Consent to an Application by a User</span><span class="pill nrt">Continuous (NRT)</span></summary>
+<div class="rbody">
+<p>User consent to applications is a common path for token theft and for agents that act with delegated permissions.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1528 Steal Application Access Token</dd></div><div><dt>Table</dt><dd>CloudAppEvents</dd></div><div><dt>Recommended Automatic Action</dt><dd>Alert. App governance remediates.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql6">Copy query</button><pre><code id="kql6">CloudAppEvents
+| where ActionType in~ (&quot;Consent to application.&quot;, &quot;Consent to application&quot;)
+| project Timestamp, ReportId, AccountObjectId, AccountDisplayName, ActionType,
+          ObjectName, IPAddress, RawEventData</code></pre></div>
+</div></details>
+<details class="rule" data-freq="nrt">
+<summary><span class="rnum">8</span><span class="rtitle">Defender Settings Changed With PowerShell</span><span class="pill nrt">Continuous (NRT)</span></summary>
+<div class="rbody">
+<p>Set-MpPreference or Add-MpPreference with options that turn off real-time protection or add exclusions.</p>
+<dl class="meta"><div><dt>ATT&amp;CK v20.1</dt><dd>T1685 Disable or Modify Tools (formerly T1562.001)</dd></div><div><dt>Table</dt><dd>DeviceProcessEvents</dd></div><div><dt>Recommended Automatic Action</dt><dd>Clients: isolate after tuning. Servers: collect investigation package.</dd></div></dl>
+<div class="code"><button type="button" class="copy" data-target="kql7">Copy query</button><pre><code id="kql7">DeviceProcessEvents
+| where ProcessCommandLine has &quot;Set-MpPreference&quot; or ProcessCommandLine has &quot;Add-MpPreference&quot;
+| where ProcessCommandLine has_any (&quot;DisableRealtimeMonitoring&quot;, &quot;ExclusionPath&quot;, &quot;ExclusionProcess&quot;, &quot;ExclusionExtension&quot;, &quot;DisableBehaviorMonitoring&quot;)
+| project Timestamp, ReportId, DeviceId, DeviceName, AccountName, ProcessCommandLine,
+          InitiatingProcessFileName</code></pre></div>
+</div></details>
+</div>
+<p class="note">Rules that use a single table without joins or comments can run as Continuous (NRT). EntraIdSignInEvents is not on the list of NRT tables, so the sign-in rules run every hour <a class="cite" href="#ref-cd" title="Microsoft Learn: Create custom detection rules in Microsoft Defender XDR">[8]</a><a class="cite" href="#ref-signin" title="Microsoft Learn: EntraIdSignInEvents table in the advanced hunting schema">[6]</a>. Confirm ActionType values and the AssignedRoles column in your tenant before you turn a rule on. Clients may be isolated automatically; servers are never isolated by a custom rule.</p>
+<p class="note">The Perception Detect emerging threats playbook can propose further tenant-aware KQL detections. Saving a proposed rule activates it, so the same test and tuning discipline applies, and check the mapped techniques against ATT&amp;CK v20.1 IDs.</p>
+<h3 style="margin-block-start:36px">Measuring Coverage Without Sentinel</h3>
+<p>The ATT&amp;CK coverage page is a Microsoft Sentinel feature <a class="cite" href="#ref-sentinel-mitre" title="Microsoft Learn: Understand security coverage by the MITRE ATT&amp;CK framework">[10]</a>. Without Sentinel, the AlertInfo table holds the techniques for each alert <a class="cite" href="#ref-alertinfo" title="Microsoft Learn: AlertInfo table in the advanced hunting schema">[9]</a>. Advanced Hunting keeps 30 days of raw data <a class="cite" href="#ref-ah" title="Microsoft Learn: Overview of advanced hunting">[7]</a>, so run this monthly and store the results.</p>
+<div class="code"><button type="button" class="copy" data-target="kqlcov">Copy query</button><pre><code id="kqlcov">AlertInfo
+| where Timestamp &gt; ago(30d)
+| where isnotempty(AttackTechniques)
+| mv-expand Technique = todynamic(AttackTechniques) to typeof(string)
+| extend TechniqueId = extract(@"\((T\d{4}(\.\d{3})?)\)", 1, Technique)
+| summarize Alerts = count(), Sources = make_set(ServiceSource),
+            Severities = make_set(Severity), LastSeen = max(Timestamp)
+            by TechniqueId, Technique
+| order by Alerts desc</code></pre></div>
+<p class="note">Observed alerts show what fired, not what is covered. Combine the results with your custom rule list and the prevention controls above. Perception's Protect against a threat playbook adds a threat-led view: for a specific campaign, it shows whether you are exposed and which detections are missing.</p>
+</section>
+
+<section id="perception">
+<p class="eyebrow">Agents vs. Agents</p>
+<h2>Microsoft Perception</h2>
+<p class="lead">Perception is Microsoft's multi-agent security system in the Microsoft Defender portal. It brings together signals, context, models and specialized agents that reason, prioritize and act at machine speed, while people stay in control of the decisions that matter <a class="cite" href="#ref-perc" title="Microsoft Learn: Microsoft Perception documentation">[21]</a><a class="cite" href="#ref-perc-prod" title="Microsoft Security: Microsoft Perception product page">[22]</a>.</p>
+<div class="teams">
+<div class="team-card t-red"><h3>Red Team Agents</h3><p>Expose weaknesses before attackers can exploit them.</p></div>
+<div class="team-card t-blue"><h3>Blue Team Agents</h3><p>Detect, triage and investigate threats.</p></div>
+<div class="team-card t-green"><h3>Green Team Agents</h3><p>Remediate and harden the security posture.</p></div>
+</div>
+<p class="loop">Together they form a closed loop: discover → evaluate → improve</p>
+<h3 style="margin-block-start:32px">Where Perception Fits With Defender</h3>
+<div class="fit">
+<div class="card"><h4>Supports, Doesn't Contain</h4><p>Perception triages alerts, investigates incidents, proposes detections and prioritizes hardening, and asks for approval before high-impact actions. It supports the security team but does not replace automatic attack disruption <a class="cite" href="#ref-perc-ov" title="Microsoft Learn: What is Microsoft Perception?">[18]</a>.</p></div>
+<div class="card"><h4>Separate From Security Copilot</h4><p>Perception is a separate multi-agent system in the Defender portal and is priced separately from Security Copilot. Its playbooks coordinate agents, and each agent runs under its own Microsoft Entra agent identity <a class="cite" href="#ref-perc-cat" title="Microsoft Learn: Agent categories in Perception">[19]</a>.</p></div>
+<div class="card"><h4>What Setup Needs</h4><p>The Security Administrator role, Defender unified RBAC active on the workloads, at least one Defender P2 workload and pay-as-you-go billing. Costs are based on agent outcomes, and a budget is not a hard cap <a class="cite" href="#ref-perc-gs" title="Microsoft Learn: Get started with Perception">[20]</a>.</p></div>
+<div class="card"><h4>Where to Start</h4><p>Start with the Threat Intelligence and Triage agents. They need limited permissions and give immediate value. Keep agent identities out of Conditional Access, lifecycle and cleanup rules that could disable them.</p></div>
+</div>
+<h3 style="margin-block-start:32px">The Agents</h3>
+<div class="legend" role="group" aria-label="Filter agents">
+<button class="chip" type="button" data-t="all" aria-pressed="true">All teams</button>
+<button class="chip" type="button" data-t="red" aria-pressed="false">Red</button>
+<button class="chip" type="button" data-t="blue" aria-pressed="false">Blue</button>
+<button class="chip" type="button" data-t="green" aria-pressed="false">Green</button>
+</div>
+<div class="agents">
+<article class="agent t-red" data-team="red"><span class="team">Red Team</span><h4>Recon Agent</h4><p>Performs attacker scouting to map the environment and surface attack paths, choke points, valuable assets, configuration issues and excess permissions in an Azure subscription.</p></article>
+<article class="agent t-red" data-team="red"><span class="team">Red Team</span><h4>Web App Pen Test Agent (Preview)</h4><p>Performs active, authorized security testing of internet-reachable web applications whose domain ownership has been verified.</p></article>
+<article class="agent t-blue" data-team="blue"><span class="team">Blue Team</span><h4>Triage Agent</h4><p>Classifies and resolves alerts as true or false positives and explains its reasoning; learns from context and feedback.</p></article>
+<article class="agent t-blue" data-team="blue"><span class="team">Blue Team</span><h4>Threat Intelligence Agent</h4><p>Extracts attack patterns, indicators and other threat intelligence objects and analyzes how to defend against or respond to a threat.</p></article>
+<article class="agent t-blue" data-team="blue"><span class="team">Blue Team</span><h4>Attack Investigation Agent</h4><p>Reconstructs the full attack story across alerts, incidents and signals, with verdict, timeline, techniques, indicators and affected entities.</p></article>
+<article class="agent t-blue" data-team="blue"><span class="team">Blue Team</span><h4>Detection Authoring Agent</h4><p>Identifies gaps in threat coverage and creates detection rules as threats evolve.</p></article>
+<article class="agent t-green" data-team="green"><span class="team">Green Team</span><h4>Posture Prioritization Agent</h4><p>Ranks posture issues by real-world risk, exposure, exploitability and asset criticality, and explains what to fix first and why.</p></article>
+<article class="agent t-green" data-team="green"><span class="team">Green Team</span><h4>Identity Risk Reduction Agent</h4><p>Identifies gaps in user identity protection and recommends Conditional Access changes for administrators to review and approve.</p></article>
+</div>
+<h3 style="margin-block-start:36px">One Playbook End to End: Protect Against a Threat</h3>
+<p>It starts from a threat intelligence source, such as an article about a new campaign, and moves through all three teams until you know whether you are exposed, what to fix first and how to detect the threat in the future.</p>
+<div class="flow">
+<div><b>Gather Intelligence</b><span>The Threat Intelligence Agent extracts what is relevant to your environment.</span></div>
+<div><b>Map the Exposure</b><span>The Recon Agent simulates attacker movement and maps attack paths.</span></div>
+<div><b>Prioritize Fixes</b><span>The Posture Prioritization Agent surfaces the highest-value fixes.</span></div>
+<div><b>Close Coverage Gaps</b><span>The Detection Authoring Agent proposes detections. A person tests and approves each rule before it is saved.</span></div>
+</div>
+<h3 style="margin-block-start:36px">Humans in Control</h3>
+<p>When an agent needs input, the session waits until someone responds.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Control</th><th scope="col">When to Use It</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><td>Approve</td><td>You agree with the proposed action.</td><td>The agent proceeds.</td></tr>
+<tr><td>Reject</td><td>You disagree with the proposed action.</td><td>The agent skips the action and continues. A reason helps it learn.</td></tr>
+<tr><td>Suggest an alternative</td><td>You want a different approach.</td><td>The agent updates its plan and asks for approval again.</td></tr>
+<tr><td>Ask a question</td><td>You need an explanation of existing work.</td><td>The plan does not change.</td></tr>
+<tr><td>Stop</td><td>The session is redundant, stuck or heading the wrong way.</td><td>All agent work ends immediately and cannot be resumed.</td></tr>
+</tbody></table></div>
+<p class="note">Perception does not replace the basics. Phishing-resistant MFA, least privilege, patching and data protection remain the foundation. Licensing, agents and playbooks change quickly, so confirm details on Microsoft Learn before you plan a deployment.</p>
+</section>
+
+<section id="kit">
+<p class="eyebrow">SecureTenantKit</p>
+<h2>Documents and Scripts</h2>
+<p class="lead">Everything on this page comes from these documents. The scripts follow one pattern: a disclaimer window, interactive sign-in, picker windows, a confirmation step, a what-if mode and a results log.</p>
+<div class="docs">
+<article class="card doc"><span class="kind">Paper · PDF</span><h3>MITRE ATT&amp;CK Coverage and Agentic Attack Disruption</h3><p>Version 1.1, December 19, 2026. Built-in coverage per tactic, automatic attack disruption, where Microsoft Perception fits, white spots, eight custom detections, coverage measurement and next steps.</p><a class="btn" href="https://github.com/AzFrameworks/SecureTenantKit/blob/main/docs/MITRE%20ATT%26CK%20Coverage%20and%20Agentic%20Attack%20Disruption.pdf" target="_blank" rel="noopener">Open the paper</a></article>
+<article class="card doc"><span class="kind">Guide · PDF</span><h3>Microsoft Perception Introduction and Learning Guide</h3><p>What Perception is, how agents, playbooks and sessions work, security and licensing, quick setup, your first week and a learning path.</p><a class="btn" href="https://github.com/AzFrameworks/SecureTenantKit/blob/main/docs/Microsoft%20Perception%20Introduction%20and%20Learning%20Guide.pdf" target="_blank" rel="noopener">Open the guide</a></article>
+<article class="card doc"><span class="kind">PowerShell</span><h3>Defender XDR Scripts</h3><p><code>Get-CT-XDR-SettingsAssessment.ps1</code> checks the disruption prerequisites read-only. <code>New-CT-XDR-CustomDetections.ps1</code> creates the eight custom detection rules, with a picker for your break-glass accounts.</p><a class="btn" href="https://github.com/AzFrameworks/SecureTenantKit/tree/main/scripts" target="_blank" rel="noopener">Browse the scripts</a></article>
+</div>
+<p class="note">Run the scripts in a test tenant or pilot first. Read each script before you run it, and use the what-if mode to preview changes.</p>
+</section>
+
+<section id="learn">
+<p class="eyebrow">Go Deeper</p>
+<h2>Learning Path</h2>
+<p class="lead">From understanding to daily operation, on Microsoft Learn. Practice in a test or demo tenant before you work in production.</p>
+<ul class="lpath">
+<li class="lp s-understand"><span class="lstep">Understand</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview" target="_blank" rel="noopener">What is Microsoft Perception?</a></li>
+<li class="lp s-understand"><span class="lstep">Understand</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-concepts" target="_blank" rel="noopener">Key concepts in Perception</a></li>
+<li class="lp s-understand"><span class="lstep">Understand</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-agent-categories" target="_blank" rel="noopener">Agent categories in Perception</a></li>
+<li class="lp s-configure"><span class="lstep">Configure</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-get-started" target="_blank" rel="noopener">Get started with Microsoft Perception</a></li>
+<li class="lp s-configure"><span class="lstep">Configure</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-permissions" target="_blank" rel="noopener">Permissions and access in Perception</a></li>
+<li class="lp s-configure"><span class="lstep">Configure</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/recon-agent" target="_blank" rel="noopener">Set up and manage the Recon Agent</a></li>
+<li class="lp s-operate"><span class="lstep">Operate</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-supervise-work" target="_blank" rel="noopener">Approve, reject or stop agentic work</a></li>
+<li class="lp s-operate"><span class="lstep">Operate</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-manage-costs" target="_blank" rel="noopener">Manage Microsoft Perception costs</a></li>
+<li class="lp s-operate"><span class="lstep">Operate</span><a href="https://learn.microsoft.com/en-us/security/agentic-security/perception-soc-quickstart" target="_blank" rel="noopener">Microsoft Perception operations quickstart</a></li>
+<li class="lp s-defend"><span class="lstep">Defend</span><a href="https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption" target="_blank" rel="noopener">Automatic attack disruption in Microsoft Defender</a></li>
+<li class="lp s-defend"><span class="lstep">Defend</span><a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" target="_blank" rel="noopener">Configure automatic attack disruption</a></li>
+<li class="lp s-defend"><span class="lstep">Defend</span><a href="https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules" target="_blank" rel="noopener">Create custom detection rules</a></li>
+</ul>
+</section>
+
+<section id="sources">
+<p class="eyebrow">Sources</p>
+<h2>References</h2>
+<ol class="refs">
+<li id="ref-disrupt"><a href="https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption" target="_blank" rel="noopener">Microsoft Learn: Automatic attack disruption in Microsoft Defender</a></li>
+<li id="ref-disrupt-cfg"><a href="https://learn.microsoft.com/en-us/defender-xdr/configure-attack-disruption" target="_blank" rel="noopener">Microsoft Learn: Configure automatic attack disruption in Microsoft Defender XDR</a></li>
+<li id="ref-whatsnew"><a href="https://learn.microsoft.com/en-us/defender-xdr/whats-new" target="_blank" rel="noopener">Microsoft Learn: What&#x27;s new in Microsoft Defender XDR</a></li>
+<li id="ref-zap"><a href="https://learn.microsoft.com/en-us/defender-office-365/zero-hour-auto-purge" target="_blank" rel="noopener">Microsoft Learn: Zero-hour auto purge in Microsoft Defender for Office 365</a></li>
+<li id="ref-xspm"><a href="https://learn.microsoft.com/en-us/security-exposure-management/whats-new" target="_blank" rel="noopener">Microsoft Learn: What&#x27;s new in Microsoft Security Exposure Management</a></li>
+<li id="ref-signin"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidsigninevents-table" target="_blank" rel="noopener">Microsoft Learn: EntraIdSignInEvents table in the advanced hunting schema</a></li>
+<li id="ref-ah"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview" target="_blank" rel="noopener">Microsoft Learn: Overview of advanced hunting</a></li>
+<li id="ref-cd"><a href="https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules" target="_blank" rel="noopener">Microsoft Learn: Create custom detection rules in Microsoft Defender XDR</a></li>
+<li id="ref-alertinfo"><a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-alertinfo-table" target="_blank" rel="noopener">Microsoft Learn: AlertInfo table in the advanced hunting schema</a></li>
+<li id="ref-sentinel-mitre"><a href="https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage" target="_blank" rel="noopener">Microsoft Learn: Understand security coverage by the MITRE ATT&amp;CK framework</a></li>
+<li id="ref-attack-ver"><a href="https://attack.mitre.org/resources/versions/" target="_blank" rel="noopener">MITRE ATT&amp;CK: Version history</a></li>
+<li id="ref-attack-tac"><a href="https://attack.mitre.org/tactics/enterprise/" target="_blank" rel="noopener">MITRE ATT&amp;CK: Enterprise tactics</a></li>
+<li id="ref-attack-v19"><a href="https://attack.mitre.org/resources/updates/updates-april-2026/" target="_blank" rel="noopener">MITRE ATT&amp;CK: Updates, April 2026 (v19)</a></li>
+<li id="ref-t1685"><a href="https://attack.mitre.org/techniques/T1685/" target="_blank" rel="noopener">MITRE ATT&amp;CK: T1685 Disable or Modify Tools</a></li>
+<li id="ref-atlas"><a href="https://atlas.mitre.org" target="_blank" rel="noopener">MITRE ATLAS</a></li>
+<li id="ref-mddr"><a href="https://www.microsoft.com/en-us/security/security-insider/threat-landscape/microsoft-digital-defense-report-2025" target="_blank" rel="noopener">Microsoft Digital Defense Report 2025</a></li>
+<li id="ref-mddr-blog"><a href="https://blogs.microsoft.com/on-the-issues/2025/10/16/mddr-2025/" target="_blank" rel="noopener">Microsoft On the Issues, 16 October 2025: Microsoft Digital Defense Report 2025</a></li>
+<li id="ref-perc-ov"><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-overview" target="_blank" rel="noopener">Microsoft Learn: What is Microsoft Perception?</a></li>
+<li id="ref-perc-cat"><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-agent-categories" target="_blank" rel="noopener">Microsoft Learn: Agent categories in Perception</a></li>
+<li id="ref-perc-gs"><a href="https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-get-started" target="_blank" rel="noopener">Microsoft Learn: Get started with Perception</a></li>
+<li id="ref-perc"><a href="https://learn.microsoft.com/en-us/security/agentic-security/" target="_blank" rel="noopener">Microsoft Learn: Microsoft Perception documentation</a></li>
+<li id="ref-perc-prod"><a href="https://www.microsoft.com/security/business/microsoft-perception-agentic-system" target="_blank" rel="noopener">Microsoft Security: Microsoft Perception product page</a></li>
+</ol>
+<div class="disc" id="disclaimer">
+<h3>Disclaimer</h3>
+<p>This is a private, independent project that helps organizations increase their security. It is not an official Microsoft publication, and Microsoft has not reviewed or endorsed it. The content is based on public Microsoft Learn documentation, Microsoft reports and MITRE ATT&amp;CK. Product capabilities, licensing and preview features change often, so check the linked sources before you act. The queries and scripts are provided as is, without warranty of any kind. Test them in a non-production environment and adapt them to your organization.</p>
+<p>MITRE ATT&amp;CK® and ATT&amp;CK® are registered trademarks of The MITRE Corporation. Microsoft, Microsoft Defender, Microsoft Entra and Microsoft Perception are trademarks of the Microsoft group of companies.</p>
+</div>
+</section>
+</main>
+<footer><div class="in">SecureTenantKit · a private project to help organizations increase their security · last updated 20 December 2026 · <a href="https://github.com/AzFrameworks/SecureTenantKit" target="_blank" rel="noopener">Source on GitHub</a> · <a href="#disclaimer">Disclaimer</a></div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // tactic tiles
+  var tiles = document.querySelectorAll('.tile');
+  var details = document.querySelectorAll('.tdetail');
+  var hint = document.getElementById('tactic-hint');
+  function showTactic(i){
+    tiles.forEach(function(t){ t.setAttribute('aria-pressed', t.dataset.i === i ? 'true' : 'false'); });
+    details.forEach(function(d){ d.hidden = d.dataset.i !== i; });
+    hint.hidden = true;
+  }
+  tiles.forEach(function(t){ t.addEventListener('click', function(){ showTactic(t.dataset.i); }); });
+  // generic chip groups
+  function chipGroup(attr, apply){
+    var chips = document.querySelectorAll('.chip[data-' + attr + ']');
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){
+        chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+        apply(c.dataset[attr]);
+      });
+    });
+  }
+  chipGroup('f', function(v){ tiles.forEach(function(t){ t.classList.toggle('dim', v !== 'all' && t.dataset.types.indexOf(v) < 0); }); });
+  chipGroup('r', function(v){ document.querySelectorAll('.rule').forEach(function(r){ r.hidden = v !== 'all' && r.dataset.freq !== v; }); });
+  chipGroup('w', function(v){ document.querySelectorAll('.ws').forEach(function(a){ a.hidden = v !== 'all' && a.dataset.ws !== v; }); });
+  chipGroup('t', function(v){ document.querySelectorAll('.agent').forEach(function(a){ a.hidden = v !== 'all' && a.dataset.team !== v; }); });
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var txt = document.getElementById(b.dataset.target).textContent;
+      var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy query'; }, 1600); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(done, function(){ b.textContent = 'Select and copy'; }); }
+    });
+  });
+  // replay
+  var steps = document.querySelectorAll('#replay .step');
+  var play = document.getElementById('play');
+  var timer = null;
+  if (reduce) { document.getElementById('replay').classList.add('static'); }
+  play.addEventListener('click', function(){
+    clearInterval(timer);
+    steps.forEach(function(s){ s.classList.remove('shown'); });
+    var n = 0;
+    play.textContent = '↻ Replay';
+    if (reduce) { steps.forEach(function(s){ s.classList.add('shown'); }); return; }
+    timer = setInterval(function(){
+      if (n >= steps.length) { clearInterval(timer); return; }
+      steps[n].classList.add('shown'); n++;
+    }, 1100);
+  });
+  // checklist
+  var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
+  var KEY = 'stk-checklist-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  function update(){
+    var done = 0;
+    boxes.forEach(function(b){ if (b.checked) done++; });
+    document.getElementById('pbar').style.inlineSize = (100 * done / boxes.length) + '%';
+    document.getElementById('ptext').textContent = done + ' of ' + boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked = !!state[b.dataset.k];
+    b.addEventListener('change', function(){
+      state[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      update();
+    });
+  });
+  document.getElementById('preset').addEventListener('click', function(){
+    state = {}; boxes.forEach(function(b){ b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    update();
+  });
+  update();
+  // nav highlight
+  var links = document.querySelectorAll('nav.main a');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
