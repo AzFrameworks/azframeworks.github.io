@@ -1,15 +1,23 @@
-# azframeworks.github.io
+# Secure Azure Tenant Starter Kit
 
-A private project that helps organizations increase their security with practical guidance on MITRE ATT&CK coverage, automatic attack disruption, custom detections and Microsoft Perception.
-The documents and PowerShell scripts live in [SecureTenantKit](https://github.com/AzFrameworks/SecureTenantKit).
+Source for https://azframeworks.github.io, the overview site for the Secure Azure Tenant Starter Kit by AzFrameworks.
 
-This is a private, independent project and not an official Microsoft publication.
+A private project to help organizations increase their security, built from public Microsoft sources. Not an official Microsoft publication.
 
-## Publish
-1. Create a public repository named `azframeworks.github.io` in the AzFrameworks organization.
-2. Upload `index.html`, `.nojekyll` and this `README.md` to the `main` branch.
-3. Settings > Pages > Build and deployment: Deploy from a branch, `main`, `/ (root)`.
-4. The site appears at https://azframeworks.github.io within about 10 minutes.
+## Site Structure
 
-## Update
-Edit `index.html` and change the "last updated" date in the header and footer.
+| Path | Page |
+|---|---|
+| `/` | Hub: the 90-day blueprint, six workstreams, roadmap, licensing, operating model |
+| `/conditional-access/` | Secure Conditional Access Baseline ([CAPolicyFramework](https://github.com/AzFrameworks/CAPolicyFramework)) |
+| `/app-protection/` | Intune App Protection ([AppProtection](https://github.com/AzFrameworks/AppProtection)) |
+| `/purview/` | Secure Purview Baseline ([SecurePurviewBaseline](https://github.com/AzFrameworks/SecurePurviewBaseline)) |
+| `/defender-xdr/` | Defender XDR and Attack Disruption ([SecureTenantKit](https://github.com/AzFrameworks/SecureTenantKit)) |
+
+Every page is a single self-contained HTML file with no external assets. Each page shows one section at a time as tabs, with a shared bar at the top for moving between kits and previous/next buttons at the end of every section.
+
+## Publishing
+
+1. Upload the folders and files to the `main` branch, keeping the folder structure.
+2. Keep the empty `.nojekyll` file in the root.
+3. Settings > Pages > Deploy from a branch > `main` / root.
