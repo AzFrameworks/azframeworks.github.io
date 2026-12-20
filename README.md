@@ -8,8 +8,9 @@ A private project to help organizations increase their security, built from publ
 
 | Path | Page |
 |---|---|
-| `/` | Hub: the 90-day blueprint, six workstreams, roadmap, licensing, operating model |
+| `/` | Hub: the 60-day roadmap, six workstreams, roadmap, licensing, operating model |
 | `/conditional-access/` | Secure Conditional Access Baseline ([CAPolicyFramework](https://github.com/AzFrameworks/CAPolicyFramework)) |
+| `/privileged-access/` | Privileged Access Workstations, with the baseline conversion scripts in `/privileged-access/scripts/` |
 | `/app-protection/` | Intune App Protection ([AppProtection](https://github.com/AzFrameworks/AppProtection)) |
 | `/purview/` | Secure Purview Baseline ([SecurePurviewBaseline](https://github.com/AzFrameworks/SecurePurviewBaseline)) |
 | `/defender-xdr/` | Defender XDR and Attack Disruption ([SecureTenantKit](https://github.com/AzFrameworks/SecureTenantKit)) |
